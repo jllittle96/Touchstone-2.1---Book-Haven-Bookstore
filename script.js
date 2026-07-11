@@ -24,6 +24,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Gallery page: View Cart / close buttons just show and hide the modal box
+  // so there's a way to reach the Clear Cart and Process Order buttons inside
+  // it. This is only toggling the "hidden" attribute — no cart storage logic.
+  var viewCartBtn = document.getElementById('view-cart-btn');
+  var closeCartBtn = document.getElementById('close-cart-btn');
+  var cartModal = document.getElementById('cart-modal');
+  if (viewCartBtn && cartModal) {
+    viewCartBtn.addEventListener('click', function () {
+      cartModal.hidden = false;
+    });
+  }
+  if (closeCartBtn && cartModal) {
+    closeCartBtn.addEventListener('click', function () {
+      cartModal.hidden = true;
+    });
+  }
+
   // Gallery page: Clear Cart button
   var clearCartBtn = document.getElementById('clear-cart-btn');
   if (clearCartBtn) {
